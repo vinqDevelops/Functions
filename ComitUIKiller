@@ -1,0 +1,317 @@
+local target = game:GetService("ReplicatedStorage").Systems.Player.UI.Menus:FindFirstChild("CometUI")
+
+local TargetPos = game:GetService("ReplicatedStorage").Systems.Player.UI.Menus 
+
+
+local CometUI = Instance.new("ModuleScript")
+CometUI.Name = "CometUI"
+CometUI.Parent = TargetPos
+
+
+local PranksterComet = Instance.new("ScreenGui")
+PranksterComet.Name = "PranksterComet"
+PranksterComet.Parent = CometUI
+
+
+local Assets = Instance.new("Folder")
+Assets.Name = "Assets"
+Assets.Parent = PranksterComet
+
+
+local Tabs = Instance.new("Folder")
+Tabs.Name = "Tabs"
+Tabs.Parent = Assets
+
+local KillPlayerModule = Instance.new("ModuleScript")
+KillPlayerModule.Name = "KillPlayer"
+KillPlayerModule.Parent = Tabs
+
+local FlingPlayerModule = Instance.new("ModuleScript")
+FlingPlayerModule.Name = "FlingPlayer"
+FlingPlayerModule.Parent = Tabs
+
+local BanishPlayerModule = Instance.new("ModuleScript")
+BanishPlayerModule.Name = "BanishPlayer"
+BanishPlayerModule.Parent = Tabs
+
+local SkinGiverModule = Instance.new("ModuleScript")
+SkinGiverModule.Name = "SkinGiver"
+SkinGiverModule.Parent = Tabs
+
+local MoneyGiverModule = Instance.new("ModuleScript")
+MoneyGiverModule.Name = "MoneyGiver"
+MoneyGiverModule.Parent = Tabs
+
+
+local Utility = Instance.new("ModuleScript")
+Utility.Name = "Utility"
+Utility.Parent = Assets
+
+
+local Autofill = Instance.new("ModuleScript")
+Autofill.Name = "Autofill"
+Autofill.Parent = Assets
+
+
+local FillBox = Instance.new("Frame")
+FillBox.Name = "FillBox"
+FillBox.Parent = Autofill
+
+
+local Template = Instance.new("TextLabel")
+Template.Name = "Template"
+Template.Parent = FillBox
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Name = "UIListLayout"
+UIListLayout.Parent = FillBox
+
+
+local SegmentsFolder = Instance.new("Folder")
+SegmentsFolder.Name = "Segments"
+SegmentsFolder.Parent = Assets
+
+local SelectPlayerModule = Instance.new("ModuleScript")
+SelectPlayerModule.Name = "SelectPlayer"
+SelectPlayerModule.Parent = SegmentsFolder
+
+local FireButtonModule = Instance.new("ModuleScript")
+FireButtonModule.Name = "FireButton"
+FireButtonModule.Parent = SegmentsFolder
+
+
+local Client = Instance.new("LocalScript")
+Client.Name = "Client"
+Client.Parent = PranksterComet
+
+
+local Main = Instance.new("Frame")
+Main.Name = "Main"
+Main.Parent = PranksterComet
+
+local MainTabs = Instance.new("Frame")
+MainTabs.Name = "Tabs"
+MainTabs.Parent = Main
+
+local KillPlayerFrame = Instance.new("Frame")
+KillPlayerFrame.Name = "KillPlayer"
+KillPlayerFrame.Parent = MainTabs
+
+local KillPlayerUICorner = Instance.new("UICorner")
+KillPlayerUICorner.Name = "UICorner"
+KillPlayerUICorner.Parent = KillPlayerFrame
+
+local KillPlayerTextButton = Instance.new("TextButton")
+KillPlayerTextButton.Name = "TextButton"
+KillPlayerTextButton.Parent = KillPlayerFrame
+
+local KillPlayerTextButtonUICorner = Instance.new("UICorner")
+KillPlayerTextButtonUICorner.Name = "UICorner"
+KillPlayerTextButtonUICorner.Parent = KillPlayerTextButton
+
+
+local FlingPlayerFrame = Instance.new("Frame")
+FlingPlayerFrame.Name = "FlingPlayer"
+FlingPlayerFrame.Parent = MainTabs
+
+local FlingPlayerUICorner = Instance.new("UICorner")
+FlingPlayerUICorner.Name = "UICorner"
+FlingPlayerUICorner.Parent = FlingPlayerFrame
+
+local FlingPlayerTextButton = Instance.new("TextButton")
+FlingPlayerTextButton.Name = "TextButton"
+FlingPlayerTextButton.Parent = FlingPlayerFrame
+
+local FlingPlayerTextButtonUICorner = Instance.new("UICorner")
+FlingPlayerTextButtonUICorner.Name = "UICorner"
+FlingPlayerTextButtonUICorner.Parent = FlingPlayerTextButton
+
+
+local BanishPlayerFrame = Instance.new("Frame")
+BanishPlayerFrame.Name = "BanishPlayer"
+BanishPlayerFrame.Parent = MainTabs
+
+local BanishPlayerUICorner = Instance.new("UICorner")
+BanishPlayerUICorner.Name = "UICorner"
+BanishPlayerUICorner.Parent = BanishPlayerFrame
+
+local BanishPlayerTextButton = Instance.new("TextButton")
+BanishPlayerTextButton.Name = "TextButton"
+BanishPlayerTextButton.Parent = BanishPlayerFrame
+
+local BanishPlayerTextButtonUICorner = Instance.new("UICorner")
+BanishPlayerTextButtonUICorner.Name = "UICorner"
+BanishPlayerTextButtonUICorner.Parent = BanishPlayerTextButton
+
+local SkinGiverFrame = Instance.new("Frame")
+SkinGiverFrame.Name = "SkinGiver"
+SkinGiverFrame.Parent = MainTabs
+
+local SkinGiverUICorner = Instance.new("UICorner")
+SkinGiverUICorner.Name = "UICorner"
+SkinGiverUICorner.Parent = SkinGiverFrame
+
+local SkinGiverTextButton = Instance.new("TextButton")
+SkinGiverTextButton.Name = "TextButton"
+SkinGiverTextButton.Parent = SkinGiverFrame
+
+local SkinGiverTextButtonUICorner = Instance.new("UICorner")
+SkinGiverTextButtonUICorner.Name = "UICorner"
+SkinGiverTextButtonUICorner.Parent = SkinGiverTextButton
+
+local MoneyGiverFrame = Instance.new("Frame")
+MoneyGiverFrame.Name = "MoneyGiver"
+MoneyGiverFrame.Parent = MainTabs
+
+local MoneyGiverUICorner = Instance.new("UICorner")
+MoneyGiverUICorner.Name = "UICorner"
+MoneyGiverUICorner.Parent = MoneyGiverFrame
+
+local MoneyGiverTextButton = Instance.new("TextButton")
+MoneyGiverTextButton.Name = "TextButton"
+MoneyGiverTextButton.Parent = MoneyGiverFrame
+
+local MoneyGiverTextButtonUICorner = Instance.new("UICorner")
+MoneyGiverTextButtonUICorner.Name = "UICorner"
+MoneyGiverTextButtonUICorner.Parent = MoneyGiverTextButton
+
+local UIGridLayout = Instance.new("UIGridLayout")
+UIGridLayout.Name = "UIGridLayout"
+UIGridLayout.Parent = MainTabs
+
+
+local Innings = Instance.new("Frame")
+Innings.Name = "Innings"
+Innings.Parent = Main
+
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Parent = Innings
+
+local Description = Instance.new("TextLabel")
+Description.Name = "Description"
+Description.Parent = Innings
+
+local InningsUICorner = Instance.new("UICorner")
+InningsUICorner.Name = "UICorner"
+InningsUICorner.Parent = Innings
+
+
+local Frames = Instance.new("Frame")
+Frames.Name = "Frames"
+Frames.Parent = Main
+
+
+local FramesKillPlayer = Instance.new("Frame")
+FramesKillPlayer.Name = "KillPlayer"
+FramesKillPlayer.Parent = Frames
+
+
+local FramesFlingPlayer = Instance.new("Frame")
+FramesFlingPlayer.Name = "FlingPlayer"
+FramesFlingPlayer.Parent = Frames
+
+local FlingPlayerTextBox = Instance.new("TextBox")
+FlingPlayerTextBox.Name = "TextBox"
+FlingPlayerTextBox.Parent = FramesFlingPlayer
+
+local FramesBanishPlayer = Instance.new("Frame")
+FramesBanishPlayer.Name = "BanishPlayer"
+FramesBanishPlayer.Parent = Frames
+
+local BanishPlayerTextBox = Instance.new("TextBox")
+BanishPlayerTextBox.Name = "TextBox"
+BanishPlayerTextBox.Parent = FramesBanishPlayer
+
+local FramesSkinGiver = Instance.new("Frame")
+FramesSkinGiver.Name = "SkinGiver"
+FramesSkinGiver.Parent = Frames
+
+local CharName = Instance.new("TextBox")
+CharName.Name = "CharName"
+CharName.Parent = FramesSkinGiver
+
+local SkinName = Instance.new("TextBox")
+SkinName.Name = "SkinName"
+SkinName.Parent = FramesSkinGiver
+
+local EmoteName = Instance.new("TextBox")
+EmoteName.Name = "EmoteName"
+EmoteName.Parent = FramesSkinGiver
+
+local FramesMoneyGiver = Instance.new("Frame")
+FramesMoneyGiver.Name = "MoneyGiver"
+FramesMoneyGiver.Parent = Frames
+
+local MoneyGiverTextBox = Instance.new("TextBox")
+MoneyGiverTextBox.Name = "TextBox"
+MoneyGiverTextBox.Parent = FramesMoneyGiver
+
+local MoneyGiverTextButtonFrame = Instance.new("TextButton")
+MoneyGiverTextButtonFrame.Name = "TextButton"
+MoneyGiverTextButtonFrame.Parent = FramesMoneyGiver
+
+local Segments = Instance.new("Frame")
+Segments.Name = "Segments"
+Segments.Parent = Main
+
+local SelectPlayer = Instance.new("Frame")
+SelectPlayer.Name = "SelectPlayer"
+SelectPlayer.Parent = Segments
+
+local GroupSelector = Instance.new("Frame")
+GroupSelector.Name = "GroupSelector"
+GroupSelector.Parent = SelectPlayer
+
+local All = Instance.new("TextButton")
+All.Name = "All"
+All.Parent = GroupSelector
+
+local AllUICorner = Instance.new("UICorner")
+AllUICorner.Name = "UICorner"
+AllUICorner.Parent = All
+
+local Random = Instance.new("TextButton")
+Random.Name = "Random"
+Random.Parent = GroupSelector
+
+local RandomUICorner = Instance.new("UICorner")
+RandomUICorner.Name = "UICorner"
+RandomUICorner.Parent = Random
+
+local Team = Instance.new("TextButton")
+Team.Name = "Team"
+Team.Parent = GroupSelector
+
+local TeamUICorner = Instance.new("UICorner")
+TeamUICorner.Name = "UICorner"
+TeamUICorner.Parent = Team
+
+local Player = Instance.new("TextButton")
+Player.Name = "Player"
+Player.Parent = GroupSelector
+
+local PlayerUICorner = Instance.new("UICorner")
+PlayerUICorner.Name = "UICorner"
+PlayerUICorner.Parent = Player
+
+local Parameter = Instance.new("TextBox")
+Parameter.Name = "Parameter"
+Parameter.Parent = SelectPlayer
+
+local FireButton = Instance.new("TextButton")
+FireButton.Name = "FireButton"
+FireButton.Parent = Segments
+
+local FireButtonUICorner = Instance.new("UICorner")
+FireButtonUICorner.Name = "UICorner"
+FireButtonUICorner.Parent = FireButton
+
+local MainUICorner = Instance.new("UICorner")
+MainUICorner.Name = "UICorner"
+MainUICorner.Parent = Main
+
+task.delay(0.3, function())
+target:Destroy()
+
+end)
